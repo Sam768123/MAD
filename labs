@@ -1,0 +1,964 @@
+
+**Where to write the code:** For most practicals, open `src → app → index.tsx`, delete the old code, paste the new code and press `Cmd + S`.
+
+Your project uses TypeScript (`.tsx`), so I've written the examples in that format.
+
+# **MAD Practical – Complete Notes (1–18)**
+
+## **Practical 1: Student Profile using View, Text and Image**
+
+Basic UI
+
+**Aim:** To create a student profile screen displaying student information.
+
+**What is it used for?**
+
+It is used to display basic information such as a student's name, course, college and profile picture.
+
+**Important components:**
+
+- `View` – Creates a container.
+- `Text` – Displays text.
+- `Image` – Displays an image.
+- `StyleSheet` – Adds styling.
+
+**Code:**
+
+```
+import React from 'react';
+import { View, Text, Image } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={{ padding: 30, alignItems: 'center' }}>
+      <Image
+        source={{ uri: 'https://i.pravatar.cc/150' }}
+        style={{ width: 100, height: 100, borderRadius: 50 }}
+      />
+
+      <Text style={{ fontSize: 25 }}>Student Profile</Text>
+      <Text>Name: Soham</Text>
+      <Text>Course: BTech CSE</Text>
+      <Text>College: PCU</Text>
+    </View>
+  );
+}
+```
+
+**Viva answer:** This practical creates a basic user interface using View, Text and Image components in React Native.
+
+## **Practical 2: Reusable Component using Props**
+
+Components
+
+**Aim:** To create reusable components and pass student information using props.
+
+**What is it used for?**
+
+It allows us to create one component and reuse it with different information instead of writing the same code repeatedly.
+
+**Important functions:**
+
+- `Props` – Passes data from parent to child component.
+- `Student` – Our custom reusable component.
+- `name`, `course` – Values passed as props.
+
+**Code:**
+
+```
+import React from 'react';
+import { View, Text } from 'react-native';
+
+function Student(props: any) {
+  return (
+    <View>
+      <Text>Name: {props.name}</Text>
+      <Text>Course: {props.course}</Text>
+    </View>
+  );
+}
+
+export default function App() {
+  return (
+    <View style={{ padding: 30 }}>
+      <Student name="Soham" course="CSE" />
+      <Student name="Rahul" course="IT" />
+    </View>
+  );
+}
+```
+
+**Viva answer:** Props are used to pass information from one component to another. They make components reusable.
+
+## **Practical 3: Attendance Counter using useState**
+
+State Management
+
+[Présences - La saisie d'un appel - ONE et NEO Pocket – Accueil](https://images.openai.com/static-rsc-4/fVXn8gknzhOevPYB4h8uThbWakEuMeRYYGIiNfdC64l9TzqYD5FH92MHYPGoy5hgcZEb4HnEcGd3Xls15Szet3yXyjVBoQWKnNHTlrBS8426FcJDnj0iQXvwP7M9nmcAEFAtf9ezwIh7PKLzCEgfEjVaHssXVYSupGi8QxFTIus?purpose=inline)
+
+**Aim:** To create an attendance counter that increases when a button is pressed.
+
+**What is it used for?**
+
+It is used to count attendance dynamically without manually changing the displayed value.
+
+**Important functions:**
+
+- `useState(0)` – Creates a state variable starting at zero.
+- `count` – Stores the current attendance.
+- `setCount()` – Updates the count.
+- `onPress` – Executes when the button is pressed.
+
+**Code:**
+
+```
+import React, { useState } from 'react';
+import { View, Text, Button } from 'react-native';
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <View style={{ padding: 30 }}>
+      <Text>Attendance: {count}</Text>
+
+      <Button
+        title="Mark Attendance"
+        onPress={() => setCount(count + 1)}
+      />
+    </View>
+  );
+}
+```
+
+**Viva answer:** useState is a React Hook used to store and update changing data in a component.
+
+## **Practical 4: TextInput and Button – User Input**
+
+User Input
+
+**Aim:** To accept user input and display the entered information.
+
+**What is it used for?**
+
+It is used in login forms, registration forms and search boxes.
+
+**Important functions:**
+
+- `TextInput` – Accepts input from the user.
+- `useState` – Stores the entered information.
+- `onChangeText` – Updates the input value.
+- `Button` – Submits the information.
+- `onPress` – Executes the submit action.
+
+**Code:**
+
+```
+import React, { useState } from 'react';
+import { View, Text, TextInput, Button } from 'react-native';
+
+export default function App() {
+  const [name, setName] = useState('');
+  const [result, setResult] = useState('');
+
+  return (
+    <View style={{ padding: 30 }}>
+      <TextInput
+        placeholder="Enter name"
+        onChangeText={setName}
+        style={{ borderWidth: 1, padding: 10 }}
+      />
+
+      <Button
+        title="Submit"
+        onPress={() => setResult(name)}
+      />
+
+      <Text>Hello {result}</Text>
+    </View>
+  );
+}
+```
+
+**Viva answer:** TextInput accepts user information, and useState stores that information for displaying or processing it.
+
+## **Practical 5: Course List using ScrollView and map()**
+
+Lists
+
+[BuddyBoss | Online Learning & Social Networking Platform | Stead.global](https://images.openai.com/static-rsc-4/pXP1AS8zCd7aHT0DgmBgbfX3xHMnJioJALputrbC3N8IqkkeOHySot3okXewohB0_x-S-ty294IKP1ebV3VNQZerLlDtxx4lhG2WMxwz2N7Jju5636ifnO1FhohuveVOr25Et4ylkaejTP0ssdm8oTLf4nblYzwpJnCKqdOV29s?purpose=inline)
+
+**Aim:** To display a list of courses using ScrollView and JavaScript array methods.
+
+**What is it used for?**
+
+It is used to display multiple items that users can scroll through.
+
+**Important functions:**
+
+- `ScrollView` – Makes content scrollable.
+- `Array` – Stores multiple course names.
+- `map()` – Iterates through the array.
+- `key` – Uniquely identifies each list item.
+
+**Code:**
+
+```
+import React from 'react';
+import { View, Text, ScrollView } from 'react-native';
+
+export default function App() {
+  const courses = ['Python', 'Java', 'React Native', 'SQL'];
+
+  return (
+    <ScrollView style={{ padding: 30 }}>
+      {courses.map((item, index) => (
+        <Text key={index} style={{ fontSize: 20 }}>
+          {item}
+        </Text>
+      ))}
+    </ScrollView>
+  );
+}
+```
+
+**Viva answer:** ScrollView allows scrolling, while map() displays every item from an array.
+
+## **Practical 6: Course Attendance with Increment Button**
+
+State Management
+
+**Aim:** To create a course attendance application with an increment button.
+
+**What is it used for?**
+
+It is used to increase and display the attendance count for a course.
+
+**Important functions:**
+
+- `useState` – Stores attendance.
+- `setAttendance()` – Updates attendance.
+- `Button` – Creates the increment button.
+- `onPress` – Increases the attendance count.
+
+**Code:**
+
+```
+import React, { useState } from 'react';
+import { View, Text, Button } from 'react-native';
+
+export default function App() {
+  const [attendance, setAttendance] = useState(0);
+
+  return (
+    <View style={{ padding: 30 }}>
+      <Text>Course Attendance: {attendance}</Text>
+
+      <Button
+        title="Add Attendance"
+        onPress={() => setAttendance(attendance + 1)}
+      />
+    </View>
+  );
+}
+```
+
+**Viva answer:** This practical uses state management to dynamically update course attendance whenever the button is pressed.
+
+## **Practical 7: Bottom Tab Navigation**
+
+Additional setup required
+
+[TabView in SwiftUI: Building a Simple 3-Tab Interface (Home, Profile & Messages) | by Gursimran Singh | iOS Lab | Jan, 2026 | Medium](https://images.openai.com/static-rsc-4/MeFiUliQZfMWhtW-GuwTygMj06wNYN5-uP_05BmqbbB3kWiH19UdLGxq4IN-VTWIpaX6xsxyd83VatZBSV8ZZ48H_ckbA9D_MuDo12pkExSUZatyHn-McvPSjHAm-LhI8oj_9Z73pyeIKHXBxJg_Igrhgq2TnnwJvEadHeZ4dKY?purpose=inline)
+
+**Aim:** To create screen navigation using React Navigation and Bottom Tab Navigator.
+
+**What is it used for?**
+
+It allows users to switch between different screens using tabs at the bottom of an application.
+
+**Important functions:**
+
+- `NavigationContainer` – Manages navigation.
+- `createBottomTabNavigator()` – Creates bottom tab navigation.
+- `Tab.Navigator` – Contains all tabs.
+- `Tab.Screen` – Defines individual screens.
+
+**Install packages once:**
+
+```
+npm install @react-navigation/native @react-navigation/bottom-tabs
+npx expo install react-native-screens react-native-safe-area-context
+```
+
+**Code:**
+
+This is an `App.tsx` example for a standard React Navigation project, not a direct replacement for your current Expo Router `index.tsx`.
+
+```
+import React from 'react';
+import { View, Text } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+
+const Tab = createBottomTabNavigator();
+
+function Home() {
+  return <View><Text>Home Screen</Text></View>;
+}
+
+function Profile() {
+  return <View><Text>Profile Screen</Text></View>;
+}
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Tab.Navigator>
+        <Tab.Screen name="Home" component={Home} />
+        <Tab.Screen name="Profile" component={Profile} />
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
+}
+```
+
+**Viva answer:** Bottom Tab Navigator allows users to move between different screens using a bottom navigation bar.
+
+## **Practical 8: Two Screen Navigation**
+
+Additional setup required
+
+**Aim:** To create two screens and navigate between them using React Navigation.
+
+**What is it used for?**
+
+It is used to move from one screen to another, such as Home to Profile or Login to Dashboard.
+
+**Important functions:**
+
+- `NavigationContainer` – Manages navigation.
+- `createNativeStackNavigator()` – Creates stack navigation.
+- `Stack.Navigator` – Manages the screens.
+- `Stack.Screen` – Defines screens.
+- `navigation.navigate()` – Moves to another screen.
+
+**Install packages once:**
+
+```
+npm install @react-navigation/native @react-navigation/native-stack
+npx expo install react-native-screens react-native-safe-area-context
+```
+
+**Code:**
+
+```
+import React from 'react';
+import { View, Text, Button } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+const Stack = createNativeStackNavigator();
+
+function Home({ navigation }: any) {
+  return (
+    <View>
+      <Text>Home Screen</Text>
+
+      <Button
+        title="Go to Profile"
+        onPress={() => navigation.navigate('Profile')}
+      />
+    </View>
+  );
+}
+
+function Profile() {
+  return <View><Text>Profile Screen</Text></View>;
+}
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen name="Home" component={Home} />
+        <Stack.Screen name="Profile" component={Profile} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+```
+
+**Viva answer:** Stack navigation allows users to navigate between screens and return to previously visited screens.
+
+## **Practical 9: Fetch Data from Public REST API**
+
+Internet required for live data
+
+**Aim:** To fetch data from a public REST API and display the response.
+
+**What is it used for?**
+
+It is used to retrieve information from external servers, such as weather, news and user details.
+
+**Important functions:**
+
+- `fetch()` – Sends a request to an API.
+- `async` – Defines an asynchronous function.
+- `await` – Waits for a response.
+- `response.json()` – Converts the response into JSON.
+- `setData()` – Stores the retrieved data.
+
+**Code:**
+
+```
+import React, { useState } from 'react';
+import { View, Text, Button } from 'react-native';
+
+export default function App() {
+  const [data, setData] = useState('');
+
+  const getData = async () => {
+    const res = await fetch(
+      'https://jsonplaceholder.typicode.com/users/1'
+    );
+
+    const json = await res.json();
+    setData(json.name);
+  };
+
+  return (
+    <View style={{ padding: 30 }}>
+      <Button title="Fetch Data" onPress={getData} />
+      <Text>{data}</Text>
+    </View>
+  );
+}
+```
+
+**Viva answer:** An API allows two software systems to communicate. The fetch function retrieves data from an API.
+
+## **Practical 10: Display API Records using FlatList**
+
+Internet required for live data
+
+[Planning Center | Church Management Software](https://images.openai.com/static-rsc-4/hF6V7WwKGMuZ0n5tHEzd4OlmT1ITo6iRTYcdahQyCBPtzbAizTGzOjickCkDjJKFXGYXOPsCkTGJ_IUP0O6xc3eXUyBig5NPP1Inj5xgwh8JqqKBDck1awHk9VmKilSG24tgqmm_sVLOEvKaHn6s_uRnWf7CjuEQPu9QGSSUKQw?purpose=inline)
+
+**Aim:** To retrieve JSON records from an API and display them using FlatList.
+
+**What is it used for?**
+
+It is used to display multiple records efficiently, such as users, products and contacts.
+
+**Important functions:**
+
+- `fetch()` – Retrieves API data.
+- `FlatList` – Displays a list.
+- `data` – Contains the records.
+- `renderItem` – Defines how each record appears.
+- `keyExtractor` – Provides a unique key for each item.
+
+**Code:**
+
+```
+import React, { useState } from 'react';
+import { View, Text, Button, FlatList } from 'react-native';
+
+export default function App() {
+  const [users, setUsers] = useState<any[]>([]);
+
+  const getData = async () => {
+    const res = await fetch(
+      'https://jsonplaceholder.typicode.com/users'
+    );
+
+    setUsers(await res.json());
+  };
+
+  return (
+    <View style={{ padding: 20 }}>
+      <Button title="Load Users" onPress={getData} />
+
+      <FlatList
+        data={users}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <Text>{item.name}</Text>
+        )}
+      />
+    </View>
+  );
+}
+```
+
+**Viva answer:** FlatList is used to display lists efficiently by rendering items as needed.
+
+## **Practical 11: Fade-in Animation**
+
+Animation
+
+[mobile menu animation by Maggie Wang on Dribbble](https://images.openai.com/static-rsc-4/v2OfDV9UzhiWAJmyaNEOMGZCNnj3F80kHsnE20kkYdYweKAJJQtnjsiSC3EXYVZrtHg-XeQPcFN-cWXnVT2cdj4T1ADkJql8W9lok7esNvkvHCkKOaG-LLZyMJ_q30a8lSi08arKRi3leGnVPDPz_22ZtSh1CGCQOlQuxBLLfoE?purpose=inline)
+
+**Aim:** To create a fade-in animation using React Native Animated API.
+
+**What is it used for?**
+
+It makes text or images gradually appear on the screen.
+
+**Important functions:**
+
+- `Animated` – Provides animation functionality.
+- `Animated.Value(0)` – Sets initial opacity to zero.
+- `Animated.timing()` – Controls the animation.
+- `toValue: 1` – Makes the element fully visible.
+- `useEffect()` – Starts the animation when the screen loads.
+- `start()` – Starts the animation.
+
+**Code:**
+
+```
+import React, { useEffect, useRef } from 'react';
+import { View, Animated } from 'react-native';
+
+export default function App() {
+  const fade = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(fade, {
+      toValue: 1,
+      duration: 2000,
+      useNativeDriver: true,
+    }).start();
+  }, []);
+
+  return (
+    <View style={{ padding: 30 }}>
+      <Animated.Text style={{ opacity: fade, fontSize: 25 }}>
+        Welcome!
+      </Animated.Text>
+    </View>
+  );
+}
+```
+
+**Viva answer:** Fade-in animation gradually changes the opacity of an element from invisible to visible.
+
+## **Practical 12: Animation using Button**
+
+Animation
+
+**Aim:** To create an animation that starts when a button is pressed.
+
+**What is it used for?**
+
+It is used to make applications interactive by triggering animations through user actions.
+
+**Important functions:**
+
+- `useRef()` – Keeps a reference to the animated value.
+- `Animated.Value()` – Stores the animation value.
+- `setValue(0)` – Resets the animation.
+- `Animated.timing()` – Controls animation duration.
+- `start()` – Starts animation.
+- `onPress` – Triggers the animation.
+
+**Code:**
+
+```
+import React, { useRef } from 'react';
+import { View, Button, Animated } from 'react-native';
+
+export default function App() {
+  const fade = useRef(new Animated.Value(0)).current;
+
+  const start = () => {
+    fade.setValue(0);
+
+    Animated.timing(fade, {
+      toValue: 1,
+      duration: 2000,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  return (
+    <View style={{ padding: 30 }}>
+      <Button title="Start Animation" onPress={start} />
+
+      <Animated.Text style={{ opacity: fade, fontSize: 25 }}>
+        Hello!
+      </Animated.Text>
+    </View>
+  );
+}
+```
+
+**Viva answer:** This practical demonstrates button-triggered animation using the React Native Animated API.
+
+## **Practical 13: Fetch Posts and Display Titles using FlatList**
+
+Internet required for live data
+
+**Aim:** To fetch posts from a public REST API and display their titles using FlatList.
+
+**What is it used for?**
+
+It is used in blog applications, news feeds and social media applications.
+
+**Important functions:**
+
+- `fetch()` – Retrieves posts.
+- `JSON` – Represents the received data.
+- `FlatList` – Displays the list of posts.
+- `renderItem` – Displays each post title.
+- `keyExtractor` – Identifies each post uniquely.
+
+**Code:**
+
+```
+import React, { useState } from 'react';
+import { View, Text, Button, FlatList } from 'react-native';
+
+export default function App() {
+  const [posts, setPosts] = useState<any[]>([]);
+
+  const getPosts = async () => {
+    const res = await fetch(
+      'https://jsonplaceholder.typicode.com/posts'
+    );
+
+    setPosts(await res.json());
+  };
+
+  return (
+    <View style={{ padding: 20 }}>
+      <Button title="Get Posts" onPress={getPosts} />
+
+      <FlatList
+        data={posts}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <Text>{item.title}</Text>
+        )}
+      />
+    </View>
+  );
+}
+```
+
+**Viva answer:** This practical combines API fetching and FlatList to retrieve and display multiple post titles.
+
+## **Practical 14: API with Loading and Error Handling**
+
+Internet required for live data
+
+**Aim:** To fetch API data and handle loading and error conditions.
+
+**What is it used for?**
+
+It informs users when data is loading and displays a message if something goes wrong.
+
+**Important functions:**
+
+- `loading` – Checks whether data is being fetched.
+- `ActivityIndicator` – Displays a loading spinner.
+- `try` – Contains code that may succeed or fail.
+- `catch` – Handles errors.
+- `finally` – Runs after success or failure.
+- `setError()` – Stores the error message.
+
+**Code:**
+
+```
+import React, { useState } from 'react';
+import {
+  View, Text, Button, ActivityIndicator
+} from 'react-native';
+
+export default function App() {
+  const [data, setData] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const getData = async () => {
+    setLoading(true);
+    setError('');
+
+    try {
+      const res = await fetch(
+        'https://jsonplaceholder.typicode.com/users/1'
+      );
+
+      if (!res.ok) throw new Error('Failed');
+
+      const json = await res.json();
+      setData(json.name);
+    } catch {
+      setError('Something went wrong');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <View style={{ padding: 30 }}>
+      <Button title="Fetch Data" onPress={getData} />
+
+      {loading && <ActivityIndicator />}
+      <Text>{data}</Text>
+      <Text>{error}</Text>
+    </View>
+  );
+}
+```
+
+**Viva answer:** Loading and error handling improve user experience by showing the loading status and handling API failures.
+
+## **Practical 15: Store User Preferences using AsyncStorage**
+
+Package required
+
+**Aim:** To store user preferences locally using AsyncStorage.
+
+**What is it used for?**
+
+It is used to save information such as theme, language and user preferences on the device.
+
+**Important functions:**
+
+- `AsyncStorage` – Stores local data.
+- `setItem()` – Saves data.
+- `getItem()` – Retrieves data.
+- `removeItem()` – Deletes stored data.
+- `async/await` – Handles asynchronous operations.
+
+**Install package once:**
+
+```
+npx expo install @react-native-async-storage/async-storage
+```
+
+**Code:**
+
+```
+import React, { useState } from 'react';
+import { View, Text, Button } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+export default function App() {
+  const [theme, setTheme] = useState('Light');
+
+  const saveData = async () => {
+    await AsyncStorage.setItem('theme', theme);
+    alert('Preference Saved');
+  };
+
+  return (
+    <View style={{ padding: 30 }}>
+      <Text>Theme: {theme}</Text>
+
+      <Button
+        title="Change Theme"
+        onPress={() => setTheme('Dark')}
+      />
+
+      <Button title="Save Preference" onPress={saveData} />
+    </View>
+  );
+}
+```
+
+**Viva answer:** AsyncStorage is a local key-value storage system used to save small amounts of information persistently on a device.
+
+## **Practical 16: Retrieve Stored User Data**
+
+Package required
+
+**Aim:** To retrieve previously stored user information from AsyncStorage.
+
+**What is it used for?**
+
+It is used to remember saved preferences when a user opens the application again.
+
+**Important functions:**
+
+- `getItem()` – Retrieves saved information.
+- `useState()` – Stores the retrieved value.
+- `setTheme()` – Updates the displayed information.
+- `async/await` – Handles asynchronous retrieval.
+
+**Code:**
+
+```
+import React, { useState } from 'react';
+import { View, Text, Button } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+export default function App() {
+  const [theme, setTheme] = useState('');
+
+  const getData = async () => {
+    const value = await AsyncStorage.getItem('theme');
+    setTheme(value || 'No Data Found');
+  };
+
+  return (
+    <View style={{ padding: 30 }}>
+      <Button title="Get Saved Data" onPress={getData} />
+
+      <Text>Saved Theme: {theme}</Text>
+    </View>
+  );
+}
+```
+
+**Viva answer:** This practical retrieves previously saved data from AsyncStorage and displays it on the screen.
+
+## **Practical 17: Access Camera with Permission**
+
+Camera required
+
+[How to Allow Camera Access on iPhone (Safely) | Spy-Fy - Spy-Fy](https://images.openai.com/static-rsc-4/S9QEvcZyCWuAST8pdkGcXjyydHbl9G1N09zBwDvcxKZFzPRfP7FuJXIRoivOcsO71nnp80MmLoHDfAa0B52xYRT_9RvbA19c0ZQaCwTxGUPrbBwksVc3fQy8Z5_2Ur246606kK0b0fvkDiwTOfhA21QlEjaFyr6w6n-DLWGp49U?purpose=inline)
+
+**Aim:** To access the device camera by requesting permission using Expo Camera.
+
+**What is it used for?**
+
+It is used in applications that need camera access, such as QR scanners and photo applications.
+
+**Important functions:**
+
+- `expo-camera` – Provides camera functionality.
+- `useCameraPermissions()` – Checks camera permission.
+- `requestPermission()` – Requests permission.
+- `CameraView` – Displays camera preview.
+- `permission.granted` – Checks if permission is allowed.
+
+**Install package once:**
+
+```
+npx expo install expo-camera
+```
+
+**Code:**
+
+```
+import React from 'react';
+import { View, Text, Button } from 'react-native';
+import { CameraView, useCameraPermissions } from 'expo-camera';
+
+export default function App() {
+  const [permission, requestPermission] = useCameraPermissions();
+
+  if (!permission?.granted) {
+    return (
+      <View style={{ padding: 30 }}>
+        <Text>Camera Permission Required</Text>
+
+        <Button
+          title="Allow Camera"
+          onPress={requestPermission}
+        />
+      </View>
+    );
+  }
+
+  return (
+    <View style={{ flex: 1 }}>
+      <CameraView style={{ flex: 1 }} />
+    </View>
+  );
+}
+```
+
+**Viva answer:** Expo Camera allows an application to access the device camera after the user grants permission.
+
+## **Practical 18: Capture Photo and Display Image**
+
+Camera required
+
+[6 個 iPhone 相機技巧，提升你的攝影技術](https://images.openai.com/static-rsc-4/6GsGLjPVRmBAIMO6btoEt3uP3PsjWLeG-Y-RfhEQ26O2WB_Krc1vJQs4wPzpbldrXOkRBB88QlnAjss61iYuBiti2cFEvlS7ZBNV4gvUvFTkSl5N8hFr4hl7O-LLnQh1SYGp2c_BqpE_tkCk1h6KeCLgZzyKxtTBp9UoYXInNx0?purpose=inline)
+
+**Aim:** To capture a photo using the camera and display the captured image.
+
+**What is it used for?**
+
+It is used in profile photo uploads, document scanning and photography applications.
+
+**Important functions:**
+
+- `CameraView` – Displays the camera.
+- `useRef()` – Keeps a reference to the camera.
+- `takePictureAsync()` – Captures the photo.
+- `useState()` – Stores the photo URI.
+- `Image` – Displays the captured photo.
+
+**Code:**
+
+```
+import React, { useRef, useState } from 'react';
+import { View, Button, Image } from 'react-native';
+import { CameraView, useCameraPermissions } from 'expo-camera';
+
+export default function App() {
+  const camera: any = useRef(null);
+  const [permission, requestPermission] = useCameraPermissions();
+  const [photo, setPhoto] = useState('');
+
+  if (!permission?.granted) {
+    return (
+      <Button title="Allow Camera" onPress={requestPermission} />
+    );
+  }
+
+  const takePhoto = async () => {
+    const result = await camera.current.takePictureAsync();
+    setPhoto(result.uri);
+  };
+
+  return (
+    <View style={{ flex: 1 }}>
+      <CameraView ref={camera} style={{ flex: 1 }} />
+
+      <Button title="Capture Photo" onPress={takePhoto} />
+
+      {photo !== '' && (
+        <Image
+          source={{ uri: photo }}
+          style={{ width: 200, height: 200 }}
+        />
+      )}
+    </View>
+  );
+}
+```
+
+**Viva answer:** This practical uses Expo Camera to capture an image and the Image component to display the captured photo.
+
+# **Quick revision – important functions**
+
+Learn this table. It will help you answer many viva questions without memorising separate answers.
+
+| Function       | Meaning                         |
+| -------------- | ------------------------------- |
+| `View`         | Creates a container             |
+| `Text`         | Displays text                   |
+| `Image`        | Displays images                 |
+| `Button`       | Creates a button                |
+| `TextInput`    | Takes user input                |
+| `useState`     | Stores changing data            |
+| `useEffect`    | Runs side-effect code           |
+| `useRef`       | Keeps a reference               |
+| `ScrollView`   | Creates scrollable content      |
+| `FlatList`     | Displays lists                  |
+| `map()`        | Loops through an array          |
+| `fetch()`      | Gets API data                   |
+| `async/await`  | Handles asynchronous operations |
+| `try/catch`    | Handles errors                  |
+| `Animated`     | Creates animations              |
+| `AsyncStorage` | Saves local data                |
+| `CameraView`   | Shows camera preview            |
+| `onPress`      | Runs when button is pressed     |
+| `props`        | Passes data between components  |
+
+# **Which practicals should you prioritise?**
